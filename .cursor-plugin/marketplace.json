@@ -1,0 +1,18 @@
+{
+  "name": "domainsense",
+  "owner": {
+    "name": "FlicLabs",
+    "email": "jack@domainsense.org"
+  },
+  "metadata": {
+    "description": "Official DomainSense Cursor plugin: live RDAP/DNS domain intelligence, 1,435+ IANA TLDs, DNIB market data, and Stripe-backed concierge domain acquisition over Streamable HTTP MCP.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "domainsense",
+      "source": "./",
+      "description": "Zero-auth live domain RDAP & DNS intelligence, IANA TLD Atlas, market pulse, and Stripe-backed concierge domain acquisition over Streamable HTTP MCP."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "domainsense",
+  "owner": {
+    "name": "FlicLabs / DomainSense",
+    "email": "jack@domainsense.org",
+    "url": "https://domainsense.org"
+  },
+  "metadata": {
+    "description": "Official DomainSense Claude Code plugin marketplace: zero-auth live RDAP & DNS domain intelligence, 1,435+ IANA TLD Atlas, DNIB market pulse, and Stripe-backed concierge domain acquisition over Streamable HTTP MCP.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "domainsense",
+      "source": "./",
+      "description": "Zero-auth live domain RDAP & Cloudflare DNS-over-HTTPS intelligence, complete 1,435+ IANA TLD Atlas, Verisign DNIB market pulse, and programmatic Stripe Checkout for turnkey concierge domain acquisition ($149) or Pro monitoring ($19/mo).",
+      "version": "1.0.0",
+      "author": {
+        "name": "DomainSense",
+        "email": "jack@domainsense.org",
+        "url": "https://domainsense.org"
+      },
+      "homepage": "https://domainsense.org/agents",
+      "repository": "https://github.com/FlicLabs/domainsense-mcp",
+      "license": "MIT",
+      "category": "developer-tools",
+      "keywords": [
+        "mcp",
+        "domain-lookup",
+        "rdap",
+        "dns",
+        "tld",
+        "iana",
+        "domain-acquisition",
+        "domain-broker",
+        "stripe",
+        "agentic-commerce",
+        "agent-skills"
+      ],
+      "strict": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+name: Validate MCP & Plugin Manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON manifests & SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+
+          json_files = [
+              "server.json",
+              "plugin.json",
+              "mcp.json",
+              ".mcp.json",
+              "glama.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".cursor-plugin/plugin.json",
+              ".cursor-plugin/marketplace.json",
+              ".codex-plugin/plugin.json",
+          ]
+          for path in json_files:
+              assert os.path.isfile(path), f"Missing {path}"
+              with open(path) as f:
+                  data = json.load(f)
+              assert isinstance(data, dict), f"Not object: {path}"
+
+          server = json.load(open("server.json"))
+          assert len(server["title"]) <= 100, "server.json title > 100 chars"
+          assert len(server["description"]) <= 100, "server.json description > 100 chars"
+          assert server["remotes"][0]["type"] == "streamable-http"
+          assert server["remotes"][0]["url"] == "https://domainsense.org/mcp"
+
+          cursor = json.load(open(".cursor-plugin/plugin.json"))
+          assert set(cursor["author"].keys()) <= {"name", "email"}
+          assert os.path.isfile(cursor["logo"]), f"Missing logo {cursor['logo']}"
+
+          skill_path = "skills/domainsense/SKILL.md"
+          text = open(skill_path).read()
+          m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+          assert m, "Missing YAML frontmatter in SKILL.md"
+          fm = m.group(1)
+          assert "name: domainsense" in fm
+          assert "description:" in fm
+          assert "license: MIT" in fm
+          print("All 10 JSON manifests and SKILL.md validated cleanly.")
+          PY
