@@ -1,5 +1,7 @@
 # DomainSense MCP Server & Agent Skill
 
+[![Listed on MCPMails Open Directory](https://mcpmails.com/directory/badge/domainsense.svg)](https://mcpmails.com/directory/domainsense)
+
 <p align="left">
   <img src="assets/icon.png" alt="DomainSense" width="64" height="64" />
 </p>
