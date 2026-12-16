@@ -1,4 +1,6 @@
 # DomainSense MCP Server & Agent Skill
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fliclabs-domainsense-mcp-9a2aba03/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fliclabs-domainsense-mcp-9a2aba03)
+
 
 [![FlicLabs/domainsense-mcp MCP server](https://glama.ai/mcp/servers/FlicLabs/domainsense-mcp/badges/score.svg)](https://glama.ai/mcp/servers/FlicLabs/domainsense-mcp)
 [![DomainSense MCP connector](https://glama.ai/mcp/connectors/org.domainsense/domainsense/badges/score.svg)](https://glama.ai/mcp/connectors/org.domainsense/domainsense)
