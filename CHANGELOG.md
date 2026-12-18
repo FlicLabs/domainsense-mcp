@@ -2,6 +2,12 @@
 
 All notable changes to the DomainSense MCP server manifests and Agent Skill are documented here.
 
+## [2.0.0] - 2026-12-18
+
+Version 2.0 replaces Stripe session IDs with `status_ref`. Remove private fields from checkout requests and request approval before sending `confirm_intent`.
+
+The free domain report includes a count and timestamp for saved observations. Payment status is limited to the approved plan and whether payment was recorded for its link.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

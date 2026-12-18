@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "org.domainsense/domainsense",
-  "title": "DomainSense — Live Domain RDAP/DNS Intelligence, IANA TLD Atlas & Acquisition MCP",
-  "description": "Zero-auth live RDAP/DNS lookups, 1,435+ IANA TLDs, DNIB market data & $149 domain acquisition MCP.",
-  "version": "1.0.0",
+  "title": "DomainSense MCP",
+  "description": "Compare domain registration and DNS records, check TLDs and review acquisition plans.",
+  "version": "2.0.0",
   "websiteUrl": "https://domainsense.org",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/FlicLabs/domainsense-mcp/main/assets/icon.png",
+      "src": "https://domainsense.org/domainsense-icon.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"
