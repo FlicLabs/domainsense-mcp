@@ -6,7 +6,11 @@ All notable changes to the DomainSense MCP server manifests and Agent Skill are 
 
 Version 2.0 replaces Stripe session IDs with `status_ref`. Remove private fields from checkout requests and request approval before sending `confirm_intent`.
 
-The free domain report includes a count and timestamp for saved observations. Payment status is limited to the approved plan and whether payment was recorded for its link.
+The free domain report includes observable acquisition readiness (vintage, expiry horizon, EPP transfer locks, DNIB TLD context), observation count, and latest timestamp. Payment status is limited to the approved plan and whether payment was recorded for its link.
+
+### Hardened (`2026-12-18`)
+- Hardened MCP input parsing and structured error recovery across `domainsense_lookup_domain`, `domainsense_compare_domains` (accepts array or comma-separated strings), `domainsense_search_tlds` (case-insensitive/slug category aliases + safe limit validation), `domainsense_get_tld_info` (full-domain detection with `suggested_tld`), and `tools/call` (strict plain-object argument validation + `available_tools` recovery list).
+- Documented the flat `$20` 24-Hr Domain Diligence Check (`0%` closing fee, `100%` credited toward `$149` Concierge) in `domainsense_list_plans` and `/api/v1/plans`.
 
 ## [1.0.0] - 2026-12-12
 

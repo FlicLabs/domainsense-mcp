@@ -13,9 +13,9 @@ metadata:
 
 # DomainSense MCP
 
-Use `domainsense_lookup_domain` with `domain` or `domainsense_compare_domains` with a `domains` list of up to four names. Registration and DNS checks are free. DomainSense may query data providers and save reports, so use public domain names only.
+Use `domainsense_lookup_domain` with `domain` (returns live RDAP/DNS/HTTPS + observable acquisition readiness) or `domainsense_compare_domains` with a `domains` list (array or comma-separated string of up to four names). Use `domainsense_search_tlds` (supports case-insensitive/slug categories like `country-code`) or `domainsense_get_tld_info` (pass only the TLD label like `ai`, not a full domain). Registration and DNS checks are free. DomainSense may query data providers and save reports, so use public domain names only.
 
-Call `domainsense_list_plans` and show the buyer the prices and terms. Acquisition costs $149 once for research and outreach. The domain costs extra. Pro costs $19/month and Agency $99/month until canceled.
+Call `domainsense_list_plans` and show the buyer the prices and terms. Web buyers can start with a flat $20 24-Hr Domain Diligence Check (`0%` closing fee, `100%` credited toward $149 Concierge within 14 days at `https://domainsense.org/acquisitions?plan=diligence`). For agent-issued MCP checkout links: Acquisition costs $149 once for research and outreach (the domain costs extra), Pro costs $19/month, and Agency costs $99/month until canceled.
 
 Once the buyer approves, call `domainsense_create_checkout` with `plan` set to `acquisition`, `pro` or `agency` and `confirm_intent` set to `true`. Share the link only with the buyer. The buyer enters private details on Stripe, never in chat, and receives next steps by email.
 

@@ -10,7 +10,7 @@ Use `domainsense_lookup_domain` with `domain` or `domainsense_compare_domains` w
 
 ## Checkout and privacy
 
-Call `domainsense_list_plans` and show the buyer the prices and terms. Acquisition costs $149 once for research and outreach. The domain costs extra. Pro costs $19/month and Agency $99/month until canceled.
+Call `domainsense_list_plans` and show the buyer the prices and terms. On the web, buyers can start with a flat **$20 24-Hr Domain Diligence Check** (`0%` closing commission, `100%` credited toward `$149` Concierge within 14 days at `https://domainsense.org/acquisitions?plan=diligence`). For agent-issued MCP checkout links: Acquisition costs $149 once for research and outreach (the domain costs extra), Pro costs $19/month, and Agency costs $99/month until canceled.
 
 Once the buyer approves, call `domainsense_create_checkout` with `plan` set to `acquisition`, `pro` or `agency` and `confirm_intent` set to `true`. Share the link only with the buyer. The buyer enters private details on Stripe, never in chat, and receives next steps by email.
 
@@ -24,13 +24,13 @@ Version 2.0 replaces Stripe session IDs with `status_ref`. Remove private fields
 
 | Tool | Mode | What It Does |
 | :--- | :--- | :--- |
-| `domainsense_lookup_domain` | Free | Read the current public report, observation count and latest timestamp. |
-| `domainsense_compare_domains` | Read-only · Free | Compare 1–4 candidate domains side by side across registrar, age, expiry, DNSSEC, HTTPS, MX, and nameservers. |
-| `domainsense_search_tlds` | Read-only · Free | Search/filter all 1,435+ delegated IANA TLDs by keyword, category (`Generic`, `Country code`, `Internationalized`, `Infrastructure`), or RDAP availability. |
-| `domainsense_get_tld_info` | Read-only · Free | Authoritative IANA root-zone record, ASCII length, and HTTPS RDAP bootstrap URLs for any extension (`.ai`, `.org`, `.app`, `.xxx`, `.box`, etc.). |
+| `domainsense_lookup_domain` | Free | Read the current public RDAP/DNS/HTTPS report, observable acquisition readiness (age, expiry horizon, EPP locks, DNIB TLD context), observation count, and latest timestamp. |
+| `domainsense_compare_domains` | Read-only · Free | Compare 1–4 candidate domains side by side (accepts an array or comma-separated string) across registrar, age, expiry, DNSSEC, HTTPS, MX, and nameservers. |
+| `domainsense_search_tlds` | Read-only · Free | Search/filter all 1,435+ delegated IANA TLDs by keyword, category (`Generic`, `Country code`, `Internationalized`, `Infrastructure` — case-insensitive & slug aliases normalized), or RDAP availability. |
+| `domainsense_get_tld_info` | Read-only · Free | Authoritative IANA root-zone record, ASCII length, and HTTPS RDAP bootstrap URLs for any extension (`.ai`, `.org`, `.app`, `.xxx`, `.box`, etc.) with actionable recovery hints if a full domain is passed. |
 | `domainsense_market_pulse` | Read-only · Free | Source-linked Verisign DNIB quarterly global domain registrations (`401.6M`+ total), category shares, renewal rates, and top-10 TLD rankings. |
-| `domainsense_list_plans` | Read-only · Free | Structured USD pricing, deliverables, and escrow terms for Pro (\$19/mo), Concierge Acquisition (\$149 one-time), and Agency Desk (\$99/mo). |
-| `domainsense_create_checkout` | Buyer approval required | Request a Stripe link and a private status reference. |
+| `domainsense_list_plans` | Read-only · Free | Structured USD pricing, deliverables, and escrow terms for the `$20` web 24-Hr Diligence Check (`0%` fee) plus MCP-checkoutable Pro (`$19/mo`), Concierge Acquisition (`$149` one-time), and Agency Desk (`$99/mo`). |
+| `domainsense_create_checkout` | Buyer approval required | Request a Stripe link and a private status reference (`acquisition`, `pro`, or `agency`). |
 | `domainsense_check_order_status` | Free | Check for payment on one link for 30 days. |
 
 ## REST
